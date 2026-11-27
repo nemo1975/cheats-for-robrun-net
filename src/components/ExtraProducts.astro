@@ -57,10 +57,10 @@ const embedded = Boolean(Astro.props.embedded);
             </ul>
             <div class="mt-6 grid gap-3 sm:grid-cols-2">
               <Button as="a" href={extraProductPath(item.id)} variant="outline" class="w-full">
-                View details
+                {`View ${item.title}`}
               </Button>
               <Button as="a" href={item.checkout} variant="primary" class="w-full">
-                Buy now
+                {`Buy ${item.title}`}
                 <Icon name="arrowRight" size={17} />
               </Button>
             </div>

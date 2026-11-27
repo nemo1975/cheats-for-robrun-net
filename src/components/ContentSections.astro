@@ -41,29 +41,29 @@ const featuredPosts = getFeaturedBlogPosts(3);
   </div>
 </section>
 
-<nav class="border-y border-border bg-muted/10 py-12 md:py-16" aria-label="Explore AION 2 Cheats">
+<nav class="border-y border-border bg-muted/10 py-12 md:py-16" aria-label="Explore ROB RUN Cheats">
   <div class="mx-auto max-w-6xl px-5">
     <SectionHeader
       as="h2"
       eyebrow="Explore"
-      title="Every AION 2 Cheats page stays one click away"
-      desc="Plans, overlays, setup, status, guides, and the community board all link back to each other."
+      title="Where to go next"
+      desc="The city guides, the feature list, the two prices, and the status note. Pick the page that matches the question."
       titleId="explore-title"
     />
     <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {[
-        { href: ROUTES.features, title: 'Features', desc: 'ESP, flight markers, radar, and soft aim.' },
-        { href: ROUTES.store, title: 'Store', desc: 'Monthly $35 and lifetime $150 plans.' },
-        { href: ROUTES.status, title: 'Status', desc: 'Compatibility notes after AION 2 patches.' },
-        { href: ROUTES.setup, title: 'Setup', desc: 'Windows PC first-run order.' },
-        { href: ROUTES.preview, title: 'Preview', desc: 'Overlay screenshots before you buy.' },
-        { href: ROUTES.blog, title: 'Blog', desc: 'AION 2 guides and class notes.' },
-        { href: ROUTES.forum, title: 'Forum', desc: 'Guide discussions and patch notes.' },
-        { href: ROUTES.faq, title: 'FAQ', desc: 'Plans, compatibility, and checkout.' },
-        { href: '/esp/', title: 'Player ESP', desc: 'Faction, class, level, and distance.' },
-        { href: '/flight/', title: 'Flight markers', desc: 'Aerial targets and altitude reads.' },
-        { href: '/radar/', title: 'Radar', desc: 'Local awareness beside ESP.' },
-        { href: '/plans/', title: 'Plans compared', desc: 'Duration and price, same modules.' },
+        { href: ROUTES.features, title: 'Features', desc: 'The groups this listing actually names.' },
+        { href: ROUTES.store, title: 'Store', desc: 'Monthly $35, lifetime $150.' },
+        { href: ROUTES.status, title: 'Status', desc: 'Whether the current build is marked available.' },
+        { href: ROUTES.setup, title: 'Setup', desc: 'Windows and Steam, in order.' },
+        { href: ROUTES.preview, title: 'Preview', desc: 'Category shots, not a patch guarantee.' },
+        { href: ROUTES.blog, title: 'Blog', desc: 'Looty Bay, wipes, and Early Access.' },
+        { href: ROUTES.forum, title: 'Forum', desc: 'The same guides, as shorter threads.' },
+        { href: ROUTES.faq, title: 'FAQ', desc: 'Bans, downloads, and the two prices.' },
+        { href: '/guide/', title: 'Gameplay', desc: 'Heists, exits, and hideouts.' },
+        { href: '/classes/', title: 'Roles', desc: 'Civilian, criminal, and police.' },
+        { href: '/na/', title: 'Weekly wipe', desc: 'What the Federal Raid keeps.' },
+        { href: '/plans/', title: 'Plans', desc: 'Same features. Different duration.' },
       ].map((item) => (
         <li>
           <a

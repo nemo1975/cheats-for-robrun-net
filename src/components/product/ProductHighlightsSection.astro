@@ -18,9 +18,10 @@ const { product } = Astro.props;
 >
   <div class="mx-auto max-w-6xl px-5">
     <SectionHeader
+      as="h2"
       eyebrow="At a glance"
       title="Key capabilities"
-      desc={`What ${product.name} focuses on before you open the full module list.`}
+      desc={`The short version of ${product.name}: who is nearby, what is worth marking, and what is optional.`}
       titleId="product-highlights-title"
     />
 

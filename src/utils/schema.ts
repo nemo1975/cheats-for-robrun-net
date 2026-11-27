@@ -1,7 +1,7 @@
 import type { FaqItem } from '../i18n/types';
 import { BRAND_NAME, SUPPORT_EMAIL } from '../config/site';
 import { SITE_ORIGIN, absoluteAssetUrl, canonicalUrl, getOrganizationSameAs } from '../config/seo';
-import { checkoutUrlWithPlan, getProductPlans } from '../data/productPricing';
+import { getProductPlans } from '../data/productPricing';
 import { screenshotAlt } from '../data/screenshots';
 
 function imageObject(src: string) {
@@ -42,22 +42,19 @@ export function websiteSchema() {
     url: `${SITE_ORIGIN}/`,
     inLanguage: 'en-US',
     description:
-      'AION 2 Cheats covers AION 2 features, ESP, flight markers, radar, plans, and Windows PC setup information.',
+      'Explore ROB RUN gaming software, feature information, and PC gameplay resources. Discover the latest information for ROB RUN players.',
   };
 }
 
 export function organizationSchema() {
-  const sameAs = [
-    ...getOrganizationSameAs(),
-    'https://store.steampowered.com/app/3393110/AION_2/',
-  ].filter((url, index, list) => list.indexOf(url) === index);
+  const sameAs = getOrganizationSameAs().filter((url, index, list) => list.indexOf(url) === index);
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: BRAND_NAME,
     url: `${SITE_ORIGIN}/`,
-    logo: `${SITE_ORIGIN}/logo.svg`,
+    logo: `${SITE_ORIGIN}/brand-mark.png`,
     email: SUPPORT_EMAIL,
     ...(sameAs.length > 0 ? { sameAs } : {}),
     contactPoint: [
@@ -65,8 +62,8 @@ export function organizationSchema() {
         '@type': 'ContactPoint',
         contactType: 'customer support',
         email: SUPPORT_EMAIL,
-        url: canonicalUrl('/go/'),
-        availableLanguage: ['English', 'German', 'French', 'Spanish', 'Portuguese', 'Russian'],
+        url: canonicalUrl('/support/'),
+        availableLanguage: ['English'],
         areaServed: 'Worldwide',
       },
     ],
@@ -152,35 +149,28 @@ export function discussionForumPostingSchema(input: {
   };
 }
 
-function offerUrl(path: string): string {
-  if (path.startsWith('http://') || path.startsWith('https://')) return path;
-  return canonicalUrl(path);
-}
-
 export function productSchema(input: {
   name: string;
   description: string;
   url: string;
-  offerUrl: string;
+  offerUrl?: string;
   image?: string;
   sku?: string;
 }) {
-  const plans = getProductPlans(input.sku ?? 'aion-2');
+  const plans = getProductPlans(input.sku ?? 'rob-run');
+  const pageUrl = canonicalUrl(input.url);
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': 'SoftwareApplication',
     name: input.name,
     description: input.description,
-    sku: input.sku ?? input.url.replace(/\//g, '-'),
-    brand: {
-      '@type': 'Brand',
-      name: BRAND_NAME,
-    },
-    ...(input.image ? { image: imageObject(input.image) } : {}),
+    url: pageUrl,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Windows 10, Windows 11',
     offers: {
       '@type': 'AggregateOffer',
-      url: offerUrl(input.offerUrl),
+      url: pageUrl,
       priceCurrency: 'USD',
       lowPrice: Math.min(...plans.map((plan) => plan.priceUsd)),
       highPrice: Math.max(...plans.map((plan) => plan.priceUsd)),
@@ -192,16 +182,11 @@ export function productSchema(input: {
       },
       offers: plans.map((plan) => ({
         '@type': 'Offer',
-        name: plan.label,
+        name: `${input.name} ${plan.label}`,
         price: plan.priceUsd,
         priceCurrency: 'USD',
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: plan.priceUsd,
-          priceCurrency: 'USD',
-          billingDuration: plan.duration,
-        },
-        url: checkoutUrlWithPlan(offerUrl(input.offerUrl), plan.id),
+        url: pageUrl,
+        availability: 'https://schema.org/InStock',
       })),
     },
   };
@@ -251,7 +236,7 @@ export function articleSchema(input: {
       name: BRAND_NAME,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_ORIGIN}/logo.svg`,
+        url: `${SITE_ORIGIN}/brand-mark.png`,
       },
     },
     mainEntityOfPage: {

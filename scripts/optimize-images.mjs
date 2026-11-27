@@ -7,6 +7,7 @@ const widths = [320, 400, 512, 640, 960, 1280, 1920, 2560, 3840];
 const dirs = [
   'public/images/gameplay',
   'public/images/blog',
+  'public/images/listings',
 ];
 
 async function optimizeDir(relativeDir) {

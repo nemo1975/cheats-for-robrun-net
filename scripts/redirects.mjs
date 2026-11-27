@@ -2,10 +2,9 @@
 export const PATH_REDIRECTS = new Map([
   ['/blog', '/blog/'],
   ['/about', '/about/'],
-  ['/contact', '/go/'],
-  ['/contact/', '/go/'],
-  ['/support', '/go/'],
-  ['/support/', '/go/'],
+  ['/contact', '/support/'],
+  ['/contact/', '/support/'],
+  ['/support', '/support/'],
   ['/privacy', '/privacy/'],
   ['/terms', '/terms/'],
   ['/faq', '/faq/'],

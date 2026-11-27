@@ -52,7 +52,7 @@ if (!fs.existsSync(source)) {
 function isCanonicalSitemapUrl(loc) {
   try {
     const path = new URL(loc).pathname;
-    if (['/404/', '/go/', '/monthly/', '/lifetime/', '/search/', '/support/', '/contact/'].includes(path)) {
+    if (['/404/', '/go/', '/monthly/', '/lifetime/', '/search/', '/contact/'].includes(path)) {
       return false;
     }
     if (path.startsWith('/blog/') && path !== '/blog/') return false;
@@ -104,7 +104,7 @@ fs.writeFileSync(path.join(root, 'public', 'sitemap.xml'), formatted, 'utf8');
 const indexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://aion2cheats.org/sitemap.xml</loc>
+    <loc>https://cheatsforrobrun.net/sitemap.xml</loc>
     <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>
   </sitemap>
 </sitemapindex>

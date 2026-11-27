@@ -1,0 +1,73 @@
+---
+import { extraProductPath, extraProducts } from '../data/extraProducts';
+import { CARD_IMAGE_SIZES, CARD_IMAGE_WIDTHS } from '../utils/responsiveImage';
+import Icon from './icons/Icon.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import { Button } from '@/components/starwind/button';
+
+const heading = Astro.props.heading ?? 'Other listings';
+const intro =
+  Astro.props.intro ??
+  'These two are separate from the ROB RUN cheat above. This site does not host the files.';
+const embedded = Boolean(Astro.props.embedded);
+---
+
+<section
+  class:list={[embedded ? 'mt-12 border-t border-border pt-10' : 'border-t border-border py-16 md:py-20']}
+  aria-labelledby="extra-products-title"
+>
+  <div class:list={[!embedded && 'mx-auto max-w-6xl px-5']}>
+    <h2 id="extra-products-title" class="text-2xl font-bold">{heading}</h2>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{intro}</p>
+    <ul class="mt-8 grid gap-5 md:grid-cols-2">
+      {
+        extraProducts.map((item) => (
+          <li class="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+            {item.image ? (
+              <ResponsiveImage
+                src={item.image}
+                alt={item.imageAlt}
+                width={640}
+                height={360}
+                widths={CARD_IMAGE_WIDTHS}
+                sizes={CARD_IMAGE_SIZES}
+                class="aspect-video w-full object-cover"
+              />
+            ) : null}
+            <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center gap-3">
+              <span class="flex size-10 items-center justify-center rounded-lg bg-primary/15 text-primary" aria-hidden="true">
+                <Icon name={item.icon} size={18} />
+              </span>
+              <h3 class="text-xl font-bold">{item.title}</h3>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
+            <div class="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+              {item.details.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+            <ul class="mt-4 flex-1 space-y-2 text-sm text-muted-foreground">
+              {item.notes.map((note) => (
+                <li class="flex items-start gap-2">
+                  <Icon name="check" size={14} class="mt-0.5 shrink-0 text-primary" />
+                  <span>{note}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-6 grid gap-3 sm:grid-cols-2">
+              <Button as="a" href={extraProductPath(item.id)} variant="outline" class="w-full">
+                View details
+              </Button>
+              <Button as="a" href={item.checkout} variant="primary" class="w-full">
+                Buy now
+                <Icon name="arrowRight" size={17} />
+              </Button>
+            </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

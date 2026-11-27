@@ -10,17 +10,18 @@ import { ROUTES } from '../utils/path';
 import { CARD_IMAGE_SIZES, CARD_IMAGE_WIDTHS } from '../utils/responsiveImage';
 import { Badge } from '@/components/starwind/badge';
 import { Button } from '@/components/starwind/button';
+import ExtraProducts from './ExtraProducts.astro';
 
 const s = t.products;
 const product = productPages[0]!;
 const plans = getProductPlans(product.slug);
 const preview = product.images[0];
 const planNotes: Record<string, { blurb: string; highlight?: boolean; duration: string }> = {
-  monthly: { blurb: 'Try listed ESP, radar, and soft aim for 30 days.', duration: '30 days' },
-  lifetime: { blurb: 'Same listed modules, billed once in USD.', highlight: true, duration: 'One-time' },
+  monthly: { blurb: '30 days on the same feature list.', duration: '30 days' },
+  lifetime: { blurb: 'One payment. The list does not grow.', highlight: true, duration: 'One-time' },
 };
 const showcaseFeatures = product.fullFeatures.slice(0, 12);
-const storeFacts = ['Available', 'AION 2', 'Windows PC', 'Steam', 'PURPLE', '2 plans'];
+const storeFacts = ['Available', 'ROB RUN', 'Windows PC', 'Steam', 'Early Access', '2 plans'];
 ---
 
 <section
@@ -61,7 +62,7 @@ const storeFacts = ['Available', 'AION 2', 'Windows PC', 'Steam', 'PURPLE', '2 p
         <div class="flex flex-1 flex-col p-6 lg:p-7">
           <div class="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{product.badge}</Badge>
-            <Badge variant="outline">AION 2</Badge>
+            <Badge variant="outline">ROB RUN</Badge>
             <Badge variant="outline">Windows PC</Badge>
           </div>
           <p class="mt-4 text-2xl font-bold normal-case">{product.title}</p>
@@ -77,7 +78,7 @@ const storeFacts = ['Available', 'AION 2', 'Windows PC', 'Steam', 'PURPLE', '2 p
             }
           </ul>
           <div class="mt-6 flex flex-col gap-2 sm:flex-row">
-            <Button as="a" href={ROUTES.store} variant="primary" class="sm:flex-1">
+            <Button as="a" href={ROUTES.checkout} variant="primary" class="sm:flex-1">
               Buy now
               <Icon name="arrowRight" size={17} />
             </Button>
@@ -115,7 +116,7 @@ const storeFacts = ['Available', 'AION 2', 'Windows PC', 'Steam', 'PURPLE', '2 p
                   <ul class="mt-4 space-y-2 text-sm text-muted-foreground">
                     <li class="flex items-start gap-2">
                       <Icon name="check" size={14} class="mt-0.5 shrink-0 text-primary" />
-                      Same listed ESP, radar, and flight set
+                      Same listed ESP, radar, and chase set
                     </li>
                     <li class="flex items-start gap-2">
                       <Icon name="check" size={14} class="mt-0.5 shrink-0 text-primary" />
@@ -123,7 +124,7 @@ const storeFacts = ['Available', 'AION 2', 'Windows PC', 'Steam', 'PURPLE', '2 p
                     </li>
                     <li class="flex items-start gap-2">
                       <Icon name="check" size={14} class="mt-0.5 shrink-0 text-primary" />
-                      Steam or PURPLE on Windows PC
+                      Steam Early Access on Windows PC
                     </li>
                   </ul>
                   <Button
@@ -166,4 +167,8 @@ const storeFacts = ['Available', 'AION 2', 'Windows PC', 'Steam', 'PURPLE', '2 p
       </div>
     </div>
   </div>
+  <ExtraProducts
+    heading="Other listings"
+    intro="HWID Spoofer and Cloud DMA sit outside the ROB RUN cheat."
+  />
 </section>

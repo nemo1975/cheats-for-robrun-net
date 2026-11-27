@@ -5,14 +5,14 @@ import { Separator } from '@/components/starwind/separator';
 
 const shareUrl = encodeURIComponent(`${SITE_URL}/`);
 const resourceLinks = [
-  { href: '/blog/', label: 'AION 2 guides', ariaLabel: 'AION 2 guides' },
+  { href: '/blog/', label: 'ROB RUN guides', ariaLabel: 'ROB RUN guides' },
   { href: '/esp/', label: 'Player ESP guide', ariaLabel: 'Player ESP guide' },
   { href: '/radar/', label: 'Radar features', ariaLabel: 'Radar features' },
   { href: '/preview/', label: 'Overlay preview', ariaLabel: 'Overlay preview' },
   { href: '/setup/', label: 'Windows PC setup', ariaLabel: 'Windows PC setup' },
   { href: '/reviews/', label: 'Buyer checklist', ariaLabel: 'Buyer checklist' },
-  { href: '/forum/', label: 'Community forum', ariaLabel: 'Community forum' },
-  { href: '/go/', label: t.footer.support },
+  { href: '/guide/', label: 'Gameplay guide', ariaLabel: 'ROB RUN gameplay guide' },
+  { href: '/support/', label: t.footer.support },
 ];
 
 const legalLinks = [
@@ -27,7 +27,7 @@ const legalLinks = [
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
       <div class="space-y-4">
         <a href="/" class="inline-flex items-center font-[family-name:var(--font-heading)] text-lg font-bold" aria-label={t.ui.homeAria}>
-          <span aria-hidden="true">AION 2<span class="text-primary">Cheats</span></span>
+          <span aria-hidden="true">ROB RUN <span class="text-primary">Cheats</span></span>
         </a>
         <p class="text-sm text-muted-foreground">{t.footer.tagline}</p>
       </div>
@@ -73,10 +73,10 @@ const legalLinks = [
           ))}
           <li>
             <a
-              href="https://store.steampowered.com/app/3393110/AION_2/"
+              href="https://store.steampowered.com/app/4262460/ROB_RUN/"
               class="inline-flex min-h-12 items-center text-sm text-muted-foreground hover:text-primary"
             >
-              AION 2 on Steam
+              ROB RUN on Steam
             </a>
           </li>
         </ul>
@@ -88,10 +88,10 @@ const legalLinks = [
       <p class="text-left text-sm text-muted-foreground">
         &copy; {new Date().getFullYear()} {t.site.name} · {t.site.domain}
       </p>
-      <nav aria-label="Share AION 2 Cheats" class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      <nav aria-label="Share ROB RUN Cheats" class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
         <a
           class="inline-flex min-h-12 items-center text-muted-foreground hover:text-primary"
-          href={`https://x.com/intent/post?url=${shareUrl}&text=${encodeURIComponent('AION 2 Cheats')}`}
+          href={`https://x.com/intent/post?url=${shareUrl}&text=${encodeURIComponent('ROB RUN Cheats')}`}
         >
           Share on X
         </a>

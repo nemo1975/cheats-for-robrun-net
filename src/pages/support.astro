@@ -1,5 +1,77 @@
 ---
-import CheckoutHop from '../components/CheckoutHop.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { resolvePageSeo } from '../config/seo';
+import { breadcrumbSchema, webPageSchema } from '../utils/schema';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { SUPPORT_EMAIL } from '../config/site';
+import { ROUTES } from '../utils/path';
+import { Button } from '@/components/starwind/button';
+import Icon from '../components/icons/Icon.astro';
+
+const seo = resolvePageSeo('/support/');
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Support', path: '/support/' },
+];
 ---
 
-<CheckoutHop />
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    webPageSchema({
+      name: seo.title,
+      description: seo.description,
+      url: '/support/',
+    }),
+    breadcrumbSchema(breadcrumbs),
+  ]}
+>
+  <section class="py-8 md:py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="mt-6 max-w-3xl">
+        <SectionHeader
+          eyebrow="Support"
+          title="ROB RUN Support"
+          desc="Billing, access, and Windows setup for purchases made through this site. Game rules and bans are Kefir’s, and this page does not host files."
+          titleId="support-page-title"
+        />
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <article class="rounded-2xl border border-border bg-card p-6">
+          <h2 class="text-lg font-bold">Before you write</h2>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+            The <a href={ROUTES.faq}>FAQ</a> already covers official codes, downloads, bans, and the two prices.
+            <a href={ROUTES.status}>Status</a> is for the current build.
+            <a href={ROUTES.setup}>Setup</a> is the Windows order. Write in if those pages do not answer it.
+          </p>
+        </article>
+        <article class="rounded-2xl border border-border bg-card p-6">
+          <h2 class="text-lg font-bold">What to include</h2>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+            The email you paid with, Windows 10 or 11, and the error exactly as it appeared. A screenshot is better than a retelling. Without the order email, the purchase is hard to find.
+          </p>
+        </article>
+        <article class="rounded-2xl border border-border bg-card p-6">
+          <h2 class="text-lg font-bold">Email</h2>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+            We answer purchase and setup mail. We do not send files from this page, and we cannot lift a game ban.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button as="a" href={`mailto:${SUPPORT_EMAIL}`} variant="primary">
+          Email support
+          <Icon name="arrowRight" size={17} />
+        </Button>
+        <Button as="a" href={ROUTES.faq} variant="outline">Read the FAQ</Button>
+        <Button as="a" href={ROUTES.store} variant="outline">View pricing</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

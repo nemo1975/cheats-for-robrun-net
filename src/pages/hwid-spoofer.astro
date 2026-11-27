@@ -1,0 +1,8 @@
+---
+import ExtraProductPage from '../components/ExtraProductPage.astro';
+import { extraProducts } from '../data/extraProducts';
+
+const product = extraProducts.find((item) => item.id === 'hwid-spoofer')!;
+---
+
+<ExtraProductPage product={product} />

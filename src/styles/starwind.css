@@ -82,9 +82,9 @@
   --card-foreground: var(--color-neutral-950);
   --popover: var(--color-white);
   --popover-foreground: var(--color-neutral-950);
-  --primary: #5b21b6;
+  --primary: #9f2f2a;
   --primary-foreground: #ffffff;
-  --primary-accent: #8b5cf6;
+  --primary-accent: #c45a54;
   --secondary: var(--color-neutral-200);
   --secondary-foreground: var(--color-neutral-950);
   --secondary-accent: var(--color-neutral-950);
@@ -108,7 +108,7 @@
   /* sidebar variables */
   --sidebar-background: var(--color-neutral-50);
   --sidebar-foreground: var(--color-neutral-950);
-  --sidebar-primary: #5b21b6;
+  --sidebar-primary: #9f2f2a;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: var(--color-neutral-100);
   --sidebar-accent-foreground: var(--color-neutral-900);
@@ -117,21 +117,21 @@
 }
 
 .dark {
-  --background: #0b0716;
+  --background: #0c0c0e;
   --foreground: var(--color-neutral-50);
-  --card: #14101f;
+  --card: #161618;
   --card-foreground: var(--color-neutral-50);
-  --popover: #161022;
+  --popover: #1a1a1d;
   --popover-foreground: var(--color-neutral-50);
-  --primary: #6d28d9;
+  --primary: #c24b45;
   --primary-foreground: #ffffff;
-  --primary-accent: #c4b5fd;
-  --secondary: #1c1730;
+  --primary-accent: #e4b2ad;
+  --secondary: #222226;
   --secondary-foreground: var(--color-neutral-50);
   --secondary-accent: var(--color-neutral-50);
-  --muted: #1a1528;
+  --muted: #1c1c20;
   --muted-foreground: var(--color-neutral-400);
-  --accent: #221a36;
+  --accent: #26262b;
   --accent-foreground: var(--color-neutral-50);
   --info: var(--color-sky-300);
   --info-foreground: var(--color-sky-950);
@@ -146,9 +146,9 @@
   --outline: var(--color-neutral-500);
 
   /* sidebars variables */
-  --sidebar-background: #14101f;
+  --sidebar-background: #141416;
   --sidebar-foreground: var(--color-neutral-50);
-  --sidebar-primary: #5b21b6;
+  --sidebar-primary: #a33b36;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: var(--color-neutral-800);
   --sidebar-accent-foreground: var(--color-neutral-100);

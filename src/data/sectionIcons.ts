@@ -4,9 +4,9 @@ export const featureIcons: Record<string, IconName> = {
   ESP: 'featureEsp',
   'Player ESP': 'comparePlayerEsp',
   'Soft Aim': 'featureAimbot',
-  'Flight Markers': 'featureRadar',
+  'Chase Markers': 'featureRadar',
   'World Info': 'compareRuneTimer',
-  'Gathering Nodes': 'lootEsp',
+  'Loot Markers': 'lootEsp',
   'Overlay Options': 'featureEsp',
   Radar: 'featureRadar',
   Configuration: 'compareCloudBackup',
@@ -21,7 +21,7 @@ export const toolkitIcons: Record<string, IconName> = {
   Aim: 'toolkitCombat',
   Vision: 'toolkitVision',
   Radar: 'toolkitRadar',
-  Flight: 'toolkitWeapons',
+  Chase: 'toolkitWeapons',
   World: 'toolkitMovement',
   Profiles: 'toolkitProfiles',
 };
@@ -53,11 +53,11 @@ export const forumCategoryIcons: Record<string, IconName> = {
 export const heroStatusPills: { icon: IconName; label: string }[] = [
   { icon: 'espActive', label: 'Player ESP' },
   { icon: 'radarOnline', label: 'Radar' },
-  { icon: 'lootEsp', label: 'Flight Markers' },
+  { icon: 'lootEsp', label: 'Chase Markers' },
   { icon: 'softAim', label: 'Soft Aim' },
-  { icon: 'mapHack', label: 'Node ESP' },
+  { icon: 'mapHack', label: 'Loot ESP' },
   { icon: 'liveStatus', label: 'Check Status' },
-  { icon: 'autoUpdates', label: 'Steam / PURPLE' },
+  { icon: 'autoUpdates', label: 'Steam' },
   { icon: 'support247', label: 'Windows PC' },
 ];
 
@@ -69,7 +69,7 @@ export const heroStatIcons: IconName[] = [
 ];
 
 export const cheatTierIcons: Record<string, IconName> = {
-  'AION 2 Cheats': 'tierPro',
+  'ROB RUN Cheats': 'tierPro',
   Lite: 'tierLite',
   Pro: 'tierPro',
   Elite: 'tierElite',

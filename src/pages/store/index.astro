@@ -27,8 +27,6 @@ const heroShot = screenshotByRank(0);
       name: product.title,
       description: product.desc,
       url: productHub.path,
-      offerUrl: product.buyUrl,
-      image: product.images[0]?.src,
       sku: product.slug,
     }),
     breadcrumbSchema(breadcrumbs),
@@ -52,5 +50,5 @@ const heroShot = screenshotByRank(0);
     media="(min-width: 1024px)"
     fetchpriority="high"
   />
-  <ProductDetail product={product} breadcrumbs={breadcrumbs} />
+  <ProductDetail product={product} breadcrumbs={breadcrumbs} heading="ROB RUN Software Pricing" />
 </BaseLayout>

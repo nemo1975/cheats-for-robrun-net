@@ -1,12 +1,12 @@
 {
-  "name": "AION 2 Cheats",
-  "short_name": "AION 2 Cheats",
-  "description": "AION 2 cheats for Windows PC with player ESP, soft aim, flight markers, gathering nodes, radar, and configuration options.",
+  "name": "ROB RUN Cheats",
+  "short_name": "ROB RUN Cheats",
+  "description": "ROB RUN cheats for Windows PC with player ESP, soft aim, chase markers, loot markers, radar, and configuration options.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0a0614",
-  "theme_color": "#5b21b6",
+  "background_color": "#0c0c0e",
+  "theme_color": "#c24b45",
   "lang": "en-US",
   "icons": [
     {

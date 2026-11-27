@@ -12,9 +12,9 @@ const s = t.features;
 const featureHrefs: Record<string, string> = {
   'Player ESP': '/esp/',
   'Soft Aim': '/aim/',
-  'Flight Markers': '/flight/',
+  'Chase Markers': '/flight/',
   'World Info': '/world/',
-  'Gathering Nodes': '/nodes/',
+  'Loot Markers': '/nodes/',
   Radar: '/radar/',
   'Overlay Options': ROUTES.preview,
   Configuration: ROUTES.setup,
@@ -53,9 +53,9 @@ function isScriptsHero(title: string) {
                           <Icon name={featureIcons[item.title] ?? 'crosshair'} size={20} />
                         </span>
                         <div class="min-w-0 space-y-1.5">
-                          <p class="font-[family-name:var(--font-heading)] text-lg font-bold leading-tight text-foreground md:text-xl">
+                          <h3 class="m-0 font-[family-name:var(--font-heading)] text-lg font-bold leading-tight text-foreground md:text-xl">
                             {item.title}
-                          </p>
+                          </h3>
                           <p class="text-sm font-medium leading-snug text-neutral-600 dark:text-neutral-300">
                             {item.subtitle}
                           </p>
@@ -103,9 +103,9 @@ function isScriptsHero(title: string) {
                           <Icon name={featureIcons[item.title] ?? 'crosshair'} size={18} />
                         </span>
                         <div class="min-w-0 space-y-1">
-                          <p class="font-[family-name:var(--font-heading)] text-base font-bold leading-tight text-foreground md:text-lg">
+                          <h3 class="m-0 font-[family-name:var(--font-heading)] text-base font-bold leading-tight text-foreground md:text-lg">
                             {item.title}
-                          </p>
+                          </h3>
                           <p class="text-sm font-medium leading-snug text-neutral-600 dark:text-neutral-300">
                             {item.subtitle}
                           </p>

@@ -88,9 +88,10 @@ async function initHeroCarousels(root: ParentNode = document) {
   );
   if (!nodes.length) return;
 
-  const [{ createCarousel }, { default: Autoplay }] = await Promise.all([
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [{ createCarousel }, autoplayModule] = await Promise.all([
     import('@starwind-ui/runtime/carousel'),
-    import('embla-carousel-autoplay'),
+    reducedMotion ? Promise.resolve(null) : import('embla-carousel-autoplay'),
   ]);
 
   nodes.forEach((carouselRoot) => {
@@ -99,15 +100,18 @@ async function initHeroCarousels(root: ParentNode = document) {
     const wrapper = carouselRoot.closest('[data-hero-embla-wrap]');
     if (!wrapper) return;
 
-    const autoplay = Autoplay({
-      delay: HERO_AUTOPLAY_MS,
-      stopOnInteraction: true,
-      stopOnMouseEnter: true,
-    });
+    const Autoplay = autoplayModule?.default;
+    const autoplay = Autoplay
+      ? Autoplay({
+          delay: HERO_AUTOPLAY_MS,
+          stopOnInteraction: true,
+          stopOnMouseEnter: true,
+        })
+      : { stop() {}, play() {} };
 
     const instance = createCarousel(carouselRoot, {
-      opts: { loop: true, align: 'start', duration: 20 },
-      plugins: [autoplay],
+      opts: { loop: true, align: 'start', duration: reducedMotion ? 0 : 20 },
+      plugins: Autoplay ? [autoplay] : [],
     });
 
     bindHeroDots(wrapper as HTMLElement, instance.api as EmblaApi, autoplay);
@@ -139,6 +143,9 @@ export function setupHeroEmbla() {
     void initHeroCarousels();
   };
 
-  run();
-  document.addEventListener('astro:page-load', run);
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(run, { timeout: 1200 });
+  } else {
+    window.setTimeout(run, 200);
+  }
 }

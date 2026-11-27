@@ -1,82 +1,60 @@
 export interface ScreenshotShot {
-  key: 'gpLab' | 'gpCombat' | 'gpRadar' | 'gpSnaplines' | 'gpPlayer' | 'gpDungeon' | 'gpFlight';
+  key: 'gpStorefront' | 'gpStreet' | 'gpPolice' | 'gpBar' | 'gpShop';
   file: string;
   src: string;
   alt: string;
   caption: string;
   captionDesc: string;
-  palette: 'lab' | 'red-combat' | 'map' | 'snap' | 'red-esp' | 'dungeon' | 'flight';
+  palette: 'storefront' | 'street' | 'police' | 'bar' | 'shop';
 }
 
 const gameplay = '/images/gameplay';
 
-/**
- * Display order: priority (lab, combat, radar, snaplines) then remaining,
- * interleaved so adjacent shots never share a scene/palette.
- */
 export const SCREENSHOT_RANK: ScreenshotShot[] = [
   {
-    key: 'gpLab',
-    file: 'aion2-lab-combat.jpg',
-    src: `${gameplay}/aion2-lab-combat.jpg`,
-    palette: 'lab',
-    alt: 'AION 2 Cheats combat ESP and nameplates inside a Daeva bio-research instance',
-    caption: 'Instance combat',
-    captionDesc: 'Nameplates, health, and skill readouts on nearby enemies in a dark instance.',
+    key: 'gpStorefront',
+    file: 'rob-run-storefront.png',
+    src: `${gameplay}/rob-run-storefront.png`,
+    palette: 'storefront',
+    alt: 'ROB RUN player labels on people inside a storefront, with distance and weapon names',
+    caption: 'Storefront',
+    captionDesc: 'Player labels through a doorway: name, distance, and the weapon that player is holding.',
   },
   {
-    key: 'gpCombat',
-    file: 'aion2-safehaven-combat.jpg',
-    src: `${gameplay}/aion2-safehaven-combat.jpg`,
-    palette: 'red-combat',
-    alt: 'AION 2 Cheats overlay during close combat on the Safehaven training grounds',
-    caption: 'Combat overlay',
-    captionDesc: 'Damage and target readouts while fighting on the wooden platform.',
+    key: 'gpStreet',
+    file: 'rob-run-street.png',
+    src: `${gameplay}/rob-run-street.png`,
+    palette: 'street',
+    alt: 'ROB RUN player and vehicle boxes on a street, with distance labels',
+    caption: 'Street',
+    captionDesc: 'Boxes on nearby people and cars, with distance, outside a city building.',
   },
   {
-    key: 'gpRadar',
-    file: 'aion2-radar-map.jpg',
-    src: `${gameplay}/aion2-radar-map.jpg`,
-    palette: 'map',
-    alt: 'AION 2 Cheats 2D radar map and skeleton ESP on a world boss',
-    caption: 'Radar and skeleton',
-    captionDesc: 'Local map plus skeleton ESP on Executioner Nemok.',
+    key: 'gpPolice',
+    file: 'rob-run-police.png',
+    src: `${gameplay}/rob-run-police.png`,
+    palette: 'police',
+    alt: 'ROB RUN box around a police vehicle and a nearby player label',
+    caption: 'Police vehicle',
+    captionDesc: 'A box on a police car and a label on the person standing next to it.',
   },
   {
-    key: 'gpSnaplines',
-    file: 'aion2-snaplines.jpg',
-    src: `${gameplay}/aion2-snaplines.jpg`,
-    palette: 'snap',
-    alt: 'AION 2 Cheats long-range snaplines and world markers across open terrain',
-    caption: 'Distance and direction',
-    captionDesc: 'Snaplines and world labels toward distant objectives.',
+    key: 'gpBar',
+    file: 'rob-run-bar.png',
+    src: `${gameplay}/rob-run-bar.png`,
+    palette: 'bar',
+    alt: 'ROB RUN player label inside a bar, showing distance and a weapon name',
+    caption: 'Bar',
+    captionDesc: 'An interior label on another player, with distance, across the room from the counter.',
   },
   {
-    key: 'gpPlayer',
-    file: 'aion2-player-esp.jpg',
-    src: `${gameplay}/aion2-player-esp.jpg`,
-    palette: 'red-esp',
-    alt: 'AION 2 Cheats player ESP showing nearby Daeva nameplates and distance',
-    caption: 'Player ESP',
-    captionDesc: 'Nameplates, class, and distance on nearby players.',
-  },
-  {
-    key: 'gpDungeon',
-    file: 'aion2-dungeon-quest.jpg',
-    src: `${gameplay}/aion2-dungeon-quest.jpg`,
-    palette: 'dungeon',
-    alt: 'AION 2 Cheats world and quest markers inside a dark AION 2 outpost',
-    caption: 'World markers',
-    captionDesc: 'NPC, quest, and objective labels in a dungeon corridor.',
-  },
-  {
-    key: 'gpFlight',
-    file: 'aion2-flight-view.jpg',
-    src: `${gameplay}/aion2-flight-view.jpg`,
-    palette: 'flight',
-    alt: 'AION 2 Cheats flight view with a winged Daeva over Safehaven',
-    caption: 'Flight view',
-    captionDesc: 'Aerial camera with overlay distance on a flying target.',
+    key: 'gpShop',
+    file: 'rob-run-shop.png',
+    src: `${gameplay}/rob-run-shop.png`,
+    palette: 'shop',
+    alt: 'ROB RUN player labels visible through a shop front, with distance and weapon names',
+    caption: 'Shop front',
+    captionDesc: 'Labels on people inside a shop, readable from the street, including distance.',
   },
 ];
 
@@ -84,11 +62,18 @@ const ALT_BY_FILE = Object.fromEntries(SCREENSHOT_RANK.map((shot) => [shot.file,
 const ALT_BY_SRC = Object.fromEntries(SCREENSHOT_RANK.map((shot) => [shot.src, shot.alt]));
 const PALETTE_BY_SRC = Object.fromEntries(SCREENSHOT_RANK.map((shot) => [shot.src, shot.palette]));
 
-export function screenshotAlt(src: string, fallback = 'AION 2 overlay screenshot from AION 2 Cheats'): string {
+ALT_BY_FILE['cloud-dma.jpg'] = 'Purple cloud artwork for the Cloud DMA listing';
+ALT_BY_SRC['/images/listings/cloud-dma.jpg'] = ALT_BY_FILE['cloud-dma.jpg'];
+PALETTE_BY_SRC['/images/listings/cloud-dma.jpg'] = 'cloud-dma';
+ALT_BY_FILE['hwid-spoofer.jpg'] = 'Purple chip artwork for the HWID Spoofer listing';
+ALT_BY_SRC['/images/listings/hwid-spoofer.jpg'] = ALT_BY_FILE['hwid-spoofer.jpg'];
+PALETTE_BY_SRC['/images/listings/hwid-spoofer.jpg'] = 'hwid-spoofer';
+
+export function screenshotAlt(src: string, fallback = 'ROB RUN overlay screenshot from ROB RUN Cheats'): string {
   if (!src) return fallback;
   const file = src.split('/').pop()?.replace(/-\d+\.webp$/i, '') ?? '';
-  const withExt = file.includes('.') ? file : `${file}.jpg`;
-  return ALT_BY_SRC[src] ?? ALT_BY_FILE[withExt] ?? ALT_BY_FILE[`${file}.jpg`] ?? fallback;
+  const withExt = /\.(png|jpe?g|webp)$/i.test(file) ? file : `${file}.png`;
+  return ALT_BY_SRC[src] ?? ALT_BY_FILE[withExt] ?? ALT_BY_FILE[file] ?? fallback;
 }
 
 export function screenshotPalette(src: string): string {

@@ -1,4 +1,3 @@
-@import 'lenis/dist/lenis.css';
 @import './theme-switch.css';
 
 /* Site-specific globals (Tailwind + Starwind live in starwind.css).
@@ -88,16 +87,15 @@ html.dark {
   --scrollbar-thumb: color-mix(in oklch, var(--primary) 55%, var(--muted));
   --scrollbar-thumb-hover: var(--primary-accent);
   color-scheme: dark;
-  background-color: #0a0614;
+  background-color: #09090b;
 }
 
 html.dark body {
-  background-color: #0a0614;
+  background-color: #09090b;
   background-image:
-    radial-gradient(ellipse 120% 72% at 50% -14%, rgba(91, 33, 182, 0.32), transparent 58%),
-    radial-gradient(ellipse 70% 48% at 100% 28%, rgba(76, 29, 149, 0.18), transparent 54%),
-    radial-gradient(ellipse 55% 42% at 0% 86%, rgba(59, 7, 100, 0.14), transparent 52%);
-  background-attachment: fixed;
+    radial-gradient(ellipse 120% 72% at 50% -14%, rgba(160, 42, 38, 0.22), transparent 58%),
+    radial-gradient(ellipse 70% 48% at 100% 28%, rgba(70, 70, 76, 0.16), transparent 54%),
+    radial-gradient(ellipse 55% 42% at 0% 86%, rgba(90, 24, 22, 0.14), transparent 52%);
 }
 
 .site-atmosphere {
@@ -105,15 +103,7 @@ html.dark body {
 }
 
 html.dark .site-atmosphere {
-  display: block;
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 110% 70% at 50% -10%, rgba(91, 33, 182, 0.38), transparent 62%),
-    radial-gradient(ellipse 70% 50% at 92% 16%, rgba(76, 29, 149, 0.2), transparent 54%),
-    radial-gradient(ellipse 55% 44% at 8% 88%, rgba(59, 7, 100, 0.16), transparent 52%);
+  display: none;
 }
 
 html.dark #main-content,
@@ -135,21 +125,15 @@ html {
   overscroll-behavior-y: none;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-html.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-html.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-html.lenis.lenis-scrolling iframe {
-  pointer-events: none;
+#features,
+#products,
+#why-us,
+#blog,
+#setup,
+#faq,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -495,8 +479,7 @@ html.dark a.nav-link[data-nav-link][aria-current='page'] .icon-app {
     padding: 0 0.75rem;
     column-gap: 0.65rem;
     overflow: visible;
-    backdrop-filter: blur(12px);
-    background: color-mix(in oklch, var(--background) 70%, transparent);
+    background: color-mix(in oklch, var(--background) 94%, transparent);
   }
 
   .site-nav-bar__actions {
@@ -1222,11 +1205,10 @@ html:not(.dark) .deployment-cta-secondary:hover {
   padding: 0;
   color: #fff;
   cursor: pointer;
-  background: rgb(8 6 15 / 0.62);
+  background: rgb(8 6 15 / 0.86);
   border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 9999px;
   box-shadow: 0 8px 20px rgb(0 0 0 / 0.28);
-  backdrop-filter: blur(10px);
   transform: translateY(-50%);
 }
 

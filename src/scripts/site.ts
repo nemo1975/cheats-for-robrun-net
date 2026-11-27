@@ -1,4 +1,4 @@
-import { initSmoothScroll, smoothScrollTo } from './smooth-scroll';
+import { smoothScrollTo } from './smooth-scroll';
 import { initSiteSearch } from './site-search';
 import { textMatches } from './search-match';
 import { navLinkIsActive } from '../utils/path';
@@ -107,17 +107,9 @@ function initFaqFilters() {
 }
 
 function initThemeMetaColor() {
+  document.documentElement.style.colorScheme = 'dark';
   const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-
-  const update = () => {
-    const isDark = document.documentElement.classList.contains('dark');
-    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-    if (metaTheme) metaTheme.content = isDark ? '#5B21B6' : '#f5f3ff';
-  };
-
-  update();
-  const observer = new MutationObserver(update);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  if (metaTheme) metaTheme.content = '#0c0c0e';
 }
 
 function bootSite() {
@@ -128,7 +120,6 @@ function bootSite() {
   initInPageScroll();
   initSkipLink();
   initThemeMetaColor();
-  initSmoothScroll();
 }
 
 if (document.readyState === 'loading') {

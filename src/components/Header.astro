@@ -6,7 +6,6 @@ import {
   Sheet,
   SheetContent,
   SheetHeader,
-  SheetTitle,
   SheetTrigger,
 } from '@/components/starwind/sheet';
 import Icon from './icons/Icon.astro';
@@ -14,7 +13,7 @@ import SlideRevealButton from './SlideRevealButton.astro';
 import SiteSearch from './SiteSearch.astro';
 
 import type { IconName } from './icons/types';
-import { navLinkIsActive } from '../utils/path';
+import { navLinkIsActive, ROUTES } from '../utils/path';
 
 const currentPath = Astro.url.pathname;
 
@@ -29,15 +28,15 @@ const navIcons: Record<string, IconName> = {
   Support: 'navSupport',
 };
 
-const purchaseUrl = '/store/';
+const purchaseUrl = ROUTES.checkout;
 ---
 
 <header class="pointer-events-none fixed inset-x-0 top-0 z-50">
   <div class="flex w-full max-w-full justify-center px-3 pt-3 sm:px-4 sm:pt-4" data-floating-nav>
     <div class="site-nav-bar pointer-events-auto">
       <a href="/" class="site-nav-bar__brand" aria-label={t.ui.homeAria}>
-        <img src="/favicon.svg" width="22" height="22" alt="" />
-        <span aria-hidden="true">AION 2<span class="text-primary">Cheats</span></span>
+        <img src="/brand-mark.png" width="22" height="22" alt="" />
+          <span aria-hidden="true">CHEATS FOR <span class="text-primary">ROB RUN</span></span>
       </a>
 
       <nav class="site-nav-bar__links" aria-label="Primary">
@@ -50,6 +49,7 @@ const purchaseUrl = '/store/';
               navLinkIsActive(currentPath, link.href) && 'is-active',
             ]}
             data-nav-link
+            data-astro-prefetch
             aria-current={navLinkIsActive(currentPath, link.href) ? 'page' : undefined}
             {...(link.scrollTarget ? { 'data-scroll-target': link.scrollTarget } : {})}
           >
@@ -70,9 +70,9 @@ const purchaseUrl = '/store/';
           <SheetTrigger class="site-nav-bar__menu" aria-label={t.ui.menuOpen}>
             <Icon name="menu" size={20} />
           </SheetTrigger>
-          <SheetContent side="right" class="flex w-[min(100vw-2rem,20rem)] flex-col gap-4">
+          <SheetContent side="right" class="flex w-[min(100vw-2rem,20rem)] flex-col gap-4" aria-label={t.site.name}>
             <SheetHeader>
-              <SheetTitle>{t.site.name}</SheetTitle>
+              <p class="text-foreground font-heading font-semibold">CHEATS FOR <span class="text-primary">ROB RUN</span></p>
             </SheetHeader>
             <SiteSearch variant="sheet" class="w-full min-w-0" />
             <nav class="flex flex-col gap-1" aria-label="Mobile">
@@ -84,6 +84,7 @@ const purchaseUrl = '/store/';
                     navLinkIsActive(currentPath, link.href) && 'is-active',
                   ]}
                   data-nav-link
+                  data-astro-prefetch
                   aria-current={navLinkIsActive(currentPath, link.href) ? 'page' : undefined}
                   {...(link.scrollTarget ? { 'data-scroll-target': link.scrollTarget } : {})}
                 >

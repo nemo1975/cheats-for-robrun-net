@@ -26,9 +26,9 @@ const LANGS = [
 const FEATURE_TITLES = [
   'Player ESP',
   'Soft Aim',
-  'Flight Markers',
+  'Chase Markers',
   'World Info',
-  'Gathering Nodes',
+  'Loot Markers',
   'Radar',
   'Overlay Options',
   'Configuration',

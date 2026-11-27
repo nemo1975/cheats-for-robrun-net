@@ -41,7 +41,7 @@ export const forumCategories = [
   { name: 'Plans', tone: 'green', icon: 'navProducts' },
 ] as const;
 
-export const FORUM_TEAM = 'AION 2 Cheats guide team';
+export const FORUM_TEAM = 'ROB RUN Cheats guide team';
 export const FORUM_FLAIR = 'Guide-based Q&A';
 
 export function getForumCommunityHandle(name: string) {
@@ -113,7 +113,7 @@ export function getForumSourceSlug(post: ForumPost) {
 
 export function getForumPostImage(post: ForumPost) {
   const slug = getForumSourceSlug(post);
-  return blogPosts.find((item) => item.slug === slug)?.image ?? '/images/gameplay/aion2-lab-combat.jpg';
+  return blogPosts.find((item) => item.slug === slug)?.image ?? '/images/gameplay/rob-run-storefront.png';
 }
 
 export function getForumPostTimestamp(post: ForumPost) {
@@ -135,33 +135,33 @@ export const forumPosts: ForumPost[] = [
     date: 'Oct 11, 2026',
     tag: 'ESP',
     pinned: true,
-    excerpt: 'Faction, class, level, and distance options covered by the player ESP guide.',
+    excerpt: 'Player labels for side, distance, and whether someone is in a vehicle.',
     category: 'Features',
     categoryTone: 'purple',
-    sourceTitle: 'AION 2 player ESP guide',
+    sourceTitle: 'ROB RUN player ESP guide',
     sourcePath: '/esp/',
     answer:
-      'The guide walks through box styles, skeleton, nameplate, faction, class, level, distance, and flying-state options. Exact toggles depend on the current build.',
-    detail: 'It favors a short max-distance filter so the overlay stays readable on busy AION 2 servers.',
+      'Player ESP on this site means labels for nearby people: side, distance, and on foot or in a vehicle, when the current build includes them. It does not aim.',
+    detail: 'A crowded block in Looty Bay is still crowded. Labels do not replace scouting a heist.',
     comments: [
       reply({
         author: 'range_filter',
         displayName: 'RangeFilter',
         role: 'Overlay note',
         date: 'Oct 11, 2026',
-        body: 'Start with box, faction, and distance. Add class labels only if you can still track the default HUD.',
+        body: 'Side and distance are the labels worth reading first. If the HUD disappears under markers, turn some of them off.',
       }),
       reply({
         author: 'busy_server',
         displayName: 'ServerRead',
         date: 'Oct 11, 2026',
-        body: 'On populated Abyss maps a short max-distance cap is easier to read than every player marker at once.',
+        body: 'On a crowded block a short max-distance cap is easier to read than every player marker at once.',
       }),
     ],
   }),
   guideDiscussion({
     slug: 'q-aim',
-    title: 'Do I need soft aim to use AION 2 Cheats?',
+    title: 'Do I need soft aim to use ROB RUN Cheats?',
     upvotes: 41,
     views: 1500,
     date: 'Oct 10, 2026',
@@ -169,10 +169,10 @@ export const forumPosts: ForumPost[] = [
     excerpt: 'Soft aim is listed as optional. ESP and radar can run with it left off.',
     category: 'Features',
     categoryTone: 'purple',
-    sourceTitle: 'AION 2 soft aim guide',
+    sourceTitle: 'ROB RUN soft aim guide',
     sourcePath: '/aim/',
     answer: 'No. Soft aim is a separate combat toggle. Farming bots and skill-rotation automation are not listed.',
-    detail: 'Open the status page after an AION 2 update before enabling combat modules.',
+    detail: 'Open the status page after a ROB RUN update before enabling combat modules.',
     comments: [
       reply({
         author: 'esp_first',
@@ -185,24 +185,24 @@ export const forumPosts: ForumPost[] = [
   }),
   guideDiscussion({
     slug: 'q-flight',
-    title: 'How should I read flight markers?',
+    title: 'How should I read chase markers?',
     upvotes: 54,
     views: 1700,
     date: 'Oct 9, 2026',
-    tag: 'FLIGHT',
-    excerpt: 'Altitude and wing state matter more than enabling every aerial marker at once.',
+    tag: 'CHASE',
+    excerpt: 'Speed and driver state matter more than enabling every vehicle marker at once.',
     category: 'Features',
     categoryTone: 'purple',
-    sourceTitle: 'AION 2 flight markers',
+    sourceTitle: 'ROB RUN chase markers',
     sourcePath: '/flight/',
     answer:
-      'Read aerial target ESP and altitude first so you can tell a grounded player from one already in the air. Sky contested highlights can stay off until you need them.',
-    detail: 'Pair flight markers with a short radar range if you only need to know that something is close.',
+      'Read vehicle ESP and speed first so you can tell someone on foot from a driver already in a car. Hot zone highlights can stay off until you need them.',
+    detail: 'Pair chase markers with a short radar range if you only need to know that something is close.',
     comments: [
       reply({
         author: 'alt_first',
         displayName: 'AltFirst',
-        role: 'Flight note',
+        role: 'Chase note',
         date: 'Oct 9, 2026',
         body: 'If the screen feels crowded, reduce range before changing colors.',
       }),
@@ -218,7 +218,7 @@ export const forumPosts: ForumPost[] = [
     excerpt: 'ESP answers identity. Radar answers nearby position.',
     category: 'Features',
     categoryTone: 'purple',
-    sourceTitle: 'AION 2 radar features',
+    sourceTitle: 'ROB RUN radar features',
     sourcePath: '/radar/',
     answer: 'Enable a conservative player ESP profile first, then add 2D radar if you still want a compact local map.',
     detail: 'Keep radar range short on crowded maps. It is not listed as a separate 3D product.',
@@ -227,30 +227,30 @@ export const forumPosts: ForumPost[] = [
         author: 'radar_short',
         displayName: 'RadarShort',
         date: 'Oct 8, 2026',
-        body: 'Faction color coding is enough for most rotations. Leave node pips off until you need them.',
+        body: 'Side color coding is enough for most rotations. Leave loot pips off until you need them.',
       }),
     ],
   }),
   guideDiscussion({
     slug: 'q-nodes',
-    title: 'Is gathering node ESP a farming bot?',
+    title: 'Is loot marker ESP a farming bot?',
     upvotes: 29,
     views: 1300,
     date: 'Oct 7, 2026',
     tag: 'NODES',
-    excerpt: 'Node ESP labels ore, herbs, and chests. It is not listed as unattended automation.',
+    excerpt: 'Loot ESP labels cash, safes, and chests. It is not listed as unattended automation.',
     category: 'Features',
     categoryTone: 'purple',
-    sourceTitle: 'AION 2 gathering node ESP',
+    sourceTitle: 'ROB RUN loot marker ESP',
     sourcePath: '/nodes/',
-    answer: 'No. The listing describes gathering node ESP and material filters, not a quest or farming bot.',
-    detail: 'NC has published anti-bot measures around automated gathering. Treat node labels as information only.',
+    answer: 'No. The listing describes loot marker ESP and value filters, not a farming bot.',
+    detail: 'ROB RUN publishes anti-cheat measures. Treat loot labels as information only.',
     comments: [
       reply({
         author: 'filter_ore',
         displayName: 'FilterOre',
         date: 'Oct 7, 2026',
-        body: 'Turn on one material filter at a time. A full node list is harder to read than a short range.',
+        body: 'Turn on one loot filter at a time. A full marker list is harder to read than a short range.',
       }),
     ],
   }),
@@ -262,14 +262,14 @@ export const forumPosts: ForumPost[] = [
     date: 'Oct 5, 2026',
     tag: 'SETUP',
     pinned: true,
-    excerpt: 'Status first, then Steam or PURPLE, a conservative ESP profile, and a saved config.',
+    excerpt: 'Status first, then Steam, a conservative ESP profile, and a saved config.',
     category: 'General',
     categoryTone: 'blue',
-    sourceTitle: 'AION 2 cheats PC setup',
+    sourceTitle: 'ROB RUN cheats PC setup',
     sourcePath: '/pc/',
     answer:
-      'Confirm status and the global Windows client, follow vendor setup notes, then enable player ESP, flight markers, and radar.',
-    detail: 'The vendor lists Cloud DMA and an AWS option. Confirm those notes at checkout if you need the complete set.',
+      'Confirm status and the Steam Windows client, follow vendor setup notes, then enable player ESP, chase markers, and radar.',
+    detail: 'The game installs from Steam. Access notes come from checkout. This site does not add a separate hardware requirement.',
     comments: [
       reply({
         author: 'panic_key',
@@ -282,7 +282,7 @@ export const forumPosts: ForumPost[] = [
   }),
   guideDiscussion({
     slug: 'q-compat',
-    title: 'What should I do after an AION 2 patch?',
+    title: 'What should I do after a ROB RUN patch?',
     upvotes: 46,
     views: 2400,
     date: 'Oct 4, 2026',
@@ -291,18 +291,18 @@ export const forumPosts: ForumPost[] = [
     excerpt: 'Compatibility can shift after a patch. Check status first, then launch.',
     category: 'Status',
     categoryTone: 'orange',
-    sourceTitle: 'AION 2 anti-cheat notes',
+    sourceTitle: 'ROB RUN anti-cheat notes',
     sourcePath: '/compat/',
     answer:
-      'NC has published anti-bot measures for AION 2. After a patch, treat compatibility as unknown until you re-check status.',
-    detail: 'This community does not treat “undetected” as a permanent label. Stop if a build is marked unavailable.',
+      'ROB RUN publishes anti-cheat measures that can change in Early Access. After a patch, treat compatibility as unknown until you re-check status.',
+    detail: 'Kefir says cheats can mean a permanent ban. A status note is not an exemption. Stop if a build is marked unavailable.',
     comments: [
       reply({
         author: 'status_first',
         displayName: 'StatusFirst',
         role: 'Status note',
         date: 'Oct 4, 2026',
-        body: 'Game-client launch errors are different from product setup errors. Repair AION 2 files first if the game itself will not launch.',
+        body: 'Game-client launch errors are different from product setup errors. Repair ROB RUN files first if the game itself will not launch.',
       }),
       reply({
         author: 'wait_label',
@@ -322,9 +322,9 @@ export const forumPosts: ForumPost[] = [
     excerpt: 'Same listed features; only duration and price change.',
     category: 'Plans',
     categoryTone: 'green',
-    sourceTitle: 'AION 2 Cheats monthly vs lifetime',
+    sourceTitle: 'ROB RUN Cheats monthly vs lifetime',
     sourcePath: '/plans/',
-    answer: 'Monthly is $35 for 30 days. Lifetime is $150. Both list the same ESP, radar, flight, and soft aim modules.',
+    answer: 'Monthly is $35 for 30 days. Lifetime is $150. Both list the same ESP, radar, chase, and soft aim modules.',
     detail: 'Choose monthly if you want to evaluate the overlay first. Choose lifetime only if you already want longer access.',
     comments: [
       reply({

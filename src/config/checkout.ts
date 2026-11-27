@@ -1,32 +1,30 @@
 import { CHECKOUT_URLS } from './checkout-redirects.mjs';
 
-/**
- * External checkout URLs — server-side redirect targets only (never use as visible href).
- */
+/** External checkout URLs used as the visible Buy now links. */
 export const CHECKOUT = CHECKOUT_URLS;
 
 export type CheckoutProduct = keyof typeof CHECKOUT;
 
 /** URL slug for /go/[slug]/ checkout redirect pages. */
-export const CHECKOUT_SLUGS: Record<CheckoutProduct, string> = {
-  aion: 'go',
+export const CHECKOUT_SLUGS: Partial<Record<CheckoutProduct, string>> = {
+  robrun: 'go',
 };
 
 export const CHECKOUT_SLUG_TO_PRODUCT = Object.fromEntries(
   Object.entries(CHECKOUT_SLUGS).map(([product, slug]) => [slug, product as CheckoutProduct]),
 ) as Record<string, CheckoutProduct>;
 
-/** Internal checkout path shown to users (hides external URL on hover). */
-export function checkoutPath(_product: CheckoutProduct = 'aion'): string {
-  return '/go/';
+/** Buy now destination for a product. */
+export function checkoutPath(product: CheckoutProduct = 'robrun'): string {
+  return CHECKOUT[product];
 }
 
 /** Default product checkout redirect. */
-export const PRIMARY_CHECKOUT_PATH = checkoutPath('aion');
+export const PRIMARY_CHECKOUT_PATH = checkoutPath('robrun');
 
 /** Map internal product slugs to checkout redirect paths. */
 export function checkoutForSlug(_slug: string): string {
-  return checkoutPath('aion');
+  return checkoutPath('robrun');
 }
 
 /** Resolve blog CTA or legacy href values to internal checkout paths. */
@@ -47,7 +45,7 @@ export function resolveCheckoutHref(href: string): string {
     href.includes('%2Fproducts%2Fthe-isle') ||
     href.includes('/products/the-isle')
   ) {
-    return checkoutPath('aion');
+    return checkoutPath('robrun');
   }
 
   return href;

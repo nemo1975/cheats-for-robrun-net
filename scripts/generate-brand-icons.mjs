@@ -1,14 +1,24 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
 const root = process.cwd();
 const publicDir = path.join(root, 'public');
-const logoSvg = fs.readFileSync(path.join(publicDir, 'logo.svg'));
+const source = path.join(publicDir, 'brand-mark.jpg');
+const trimmed = await sharp(source).trim({ threshold: 18 }).toBuffer();
 
-await sharp(logoSvg).resize(180, 180).png().toFile(path.join(publicDir, 'apple-touch-icon.png'));
-await sharp(logoSvg).resize(32, 32).png().toFile(path.join(publicDir, 'favicon-32.png'));
-await sharp(logoSvg).resize(16, 16).png().toFile(path.join(publicDir, 'favicon-16.png'));
-await sharp(logoSvg).resize(32, 32).png().toFile(path.join(publicDir, 'favicon.ico'));
+const files = [
+  [16, 'favicon-16.png'],
+  [32, 'favicon-32.png'],
+  [32, 'favicon.ico'],
+  [180, 'apple-touch-icon.png'],
+  [128, 'brand-mark.png'],
+];
 
-console.log('Brand icons generated: apple-touch-icon.png, favicon.ico, favicon-16/32.png');
+for (const [size, name] of files) {
+  await sharp(trimmed)
+    .resize(size, size, { fit: 'contain', background: '#000000' })
+    .png()
+    .toFile(path.join(publicDir, name));
+}
+
+console.log('Brand icons generated from brand-mark.jpg');

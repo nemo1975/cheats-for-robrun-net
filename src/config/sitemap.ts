@@ -23,7 +23,6 @@ export function sitemapSerialize(item: SitemapItem): SitemapItem | undefined {
     path === '/lifetime/' ||
     path.includes('/rss.xml') ||
     path === '/search/' ||
-    path === '/support/' ||
     path === '/contact/' ||
     (path.startsWith('/blog/') && path !== '/blog/') ||
     (path.startsWith('/forum/') && path !== '/forum/')

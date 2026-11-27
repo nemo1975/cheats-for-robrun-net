@@ -10,99 +10,109 @@ export interface PageSeoEntry {
 
 export const PAGE_SEO: Record<string, PageSeoEntry> = {
   '/': {
-    title: 'AION 2 Cheats | Features, Guides and Updates',
+    title: 'ROB RUN Cheats & Hacks for PC | cheatsforrobrun.net',
     description:
-      'Explore AION 2 cheats, gameplay tools, compatibility information, and product updates. Review available features and access details before choosing a plan.',
+      'Explore ROB RUN gaming software, feature information, and PC gameplay resources. Discover the latest information for ROB RUN players.',
   },
   '/features/': {
-    title: 'AION 2 Features | AION 2 Cheats',
+    title: 'ROB RUN Cheat Features | ESP and Aimbot',
     description:
-      'Explore the AION 2 features supported by AION 2 Cheats. Review available gameplay tools, configuration options, compatibility, and product details.',
+      'Review listed ROB RUN cheat features for PC, including player ESP, soft aim, chase markers, loot markers, and radar, before you compare plans.',
   },
   '/store/': {
-    title: 'AION 2 Cheats Store | AION 2 Cheats',
+    title: 'ROB RUN Software Pricing | Monthly and Lifetime',
     description:
-      'Explore AION 2 Cheats plans, compare subscription options, and review current pricing, supported platforms, available features, and access details.',
+      'Compare ROB RUN cheat software pricing for Windows PC. Monthly and lifetime plans use the same listed features. Check status before you pay.',
   },
   '/status/': {
-    title: 'AION 2 Status | AION 2 Cheats',
+    title: 'ROB RUN Compatibility Status | PC Updates',
     description:
-      'Check AION 2 Cheats product status, supported game versions, compatibility updates, and verified anti-cheat information before purchasing.',
+      'Check whether the current ROB RUN PC build is marked available before launch. Compatibility can change after an Early Access patch.',
   },
   '/preview/': {
-    title: 'AION 2 Cheats Preview | AION 2 Cheats',
+    title: 'ROB RUN Overlay Preview | ESP and Radar',
     description:
-      'Explore the AION 2 Cheats interface and preview verified product features, configuration options, and supported gameplay tools.',
+      'Preview listed ROB RUN overlay screenshots for player information, ESP visuals, and radar before you choose a plan.',
   },
   '/setup/': {
-    title: 'AION 2 Cheats Setup | AION 2 Cheats',
+    title: 'ROB RUN PC Setup | Windows Requirements',
     description:
-      'Review AION 2 Cheats setup requirements, supported platforms, compatibility information, configuration options, and troubleshooting guidance.',
+      'Windows PC setup notes for ROB RUN Cheats on Steam, including a conservative first profile and what to send if setup fails.',
   },
   '/support/': {
-    title: 'AION 2 Cheats Support | AION 2 Cheats',
+    title: 'ROB RUN Support | Purchase and Setup Help',
     description:
-      'Find support for AION 2 Cheats, including purchase assistance, access questions, setup guidance, compatibility information, and troubleshooting.',
+      'Contact ROB RUN Cheats support for purchase, access, and Windows PC setup questions. Include your order email and the exact error text.',
   },
   '/faq/': {
-    title: 'AION 2 Cheats FAQ | AION 2 Cheats',
+    title: 'ROB RUN Cheats FAQ | PC, Plans and Safety',
     description:
-      'Find answers to common AION 2 Cheats questions about pricing, supported platforms, product features, compatibility, setup, and customer support.',
+      'Answers about ROB RUN cheats for PC, ESP, the listed aim option, software pricing, downloads, ban risk, and where to get support.',
   },
   '/reviews/': {
-    title: 'AION 2 Cheats Reviews | Customer Feedback',
+    title: 'ROB RUN Buyer Checklist | Before You Pay',
     description:
-      'Explore genuine customer feedback about AION 2 Cheats, including usability, supported features, compatibility, and customer support.',
+      'Use this ROB RUN checklist to judge readability, listed features, PC compatibility, and setup before choosing monthly or lifetime access.',
   },
   '/blog/': {
-    title: 'AION 2 Guides and Updates | AION 2 Cheats',
+    title: 'ROB RUN Guides and Updates | PC Gameplay',
     description:
-      'Explore AION 2 guides, gameplay tips, class information, game updates, compatibility news, and product-related information.',
+      'ROB RUN guides and updates for Windows PC, covering roles, Early Access, weekly wipes, ESP, and what to review before buying tools.',
   },
   '/intel/': {
-    title: 'AION 2 Feature Articles | AION 2 Cheats',
+    title: 'ROB RUN Feature Guides | ESP, Aim and Radar',
     description:
-      'Read AION 2 Cheats articles about player ESP, soft aim, flight markers, gathering nodes, radar, and other listed overlay options.',
+      'Feature articles on listed ROB RUN player ESP, soft aim, chase markers, loot markers, and radar for the Steam PC client.',
   },
   '/guides/': {
-    title: 'AION 2 Guides | AION 2 Cheats',
+    title: 'ROB RUN Gameplay Guides | Roles and Wipes',
     description:
-      'Practical AION 2 guides covering classes, release details, regional servers, and how to review AION 2 Cheats before you buy.',
+      'Gameplay guides for ROB RUN on PC: civilian, criminal, and police roles, Early Access, weekly wipes, and how the city loop works.',
   },
   '/howto/': {
-    title: 'AION 2 Setup Articles | AION 2 Cheats',
+    title: 'ROB RUN Setup Guides | Windows PC',
     description:
-      'Windows PC setup notes for AION 2 Cheats, including Steam and PURPLE requirements, configuration order, and compatibility checks.',
+      'Setup articles for ROB RUN Cheats on Windows PC, including Steam requirements, a first-run order, and compatibility checks.',
   },
   '/updates/': {
-    title: 'AION 2 Updates | AION 2 Cheats',
+    title: 'ROB RUN Update Notes | Patch Compatibility',
     description:
-      'AION 2 Cheats updates on global PC patches, published anti-bot notes, and current compatibility reminders.',
+      'Update notes for ROB RUN on Steam PC. Re-check compatibility after each Early Access patch instead of assuming an old build still applies.',
   },
   '/forum/': {
-    title: 'AION 2 Cheats Forum | Overlay Q&A',
+    title: 'ROB RUN Forum | ESP, Setup and Plan Q&A',
     description:
-      'Practical answers on AION 2 ESP, soft aim, flight markers, Windows PC setup, and AION 2 Cheats plans. Each discussion links back to a source guide.',
+      'Guide-based answers on ROB RUN ESP, soft aim, chase markers, Windows PC setup, and plan length. Each thread links to a source article.',
   },
   '/search/': {
-    title: 'Search AION 2 Cheats',
+    title: 'Search ROB RUN Cheats',
     description:
-      'Search AION 2 Cheats articles, forum discussions, FAQ answers, and pages for AION 2 on Windows PC.',
+      'Search ROB RUN guides, forum threads, FAQ answers, and pages for the Windows PC listing.',
   },
   '/terms/': {
-    title: 'Terms & Conditions | AION 2 Cheats',
+    title: 'Terms and Conditions | ROB RUN Cheats',
     description:
-      'Purchase terms, license use, and refund policy for AION 2 Cheats products sold through aion2cheats.org.',
+      'Purchase terms, license use, and refund rules for ROB RUN Cheats plans sold through cheatsforrobrun.net.',
   },
   '/privacy/': {
-    title: 'Privacy Policy | AION 2 Cheats',
+    title: 'Privacy Policy | ROB RUN Cheats',
     description:
-      'How aion2cheats.org uses analytics, cookies, and contact data when you browse or request support.',
+      'How cheatsforrobrun.net handles analytics, cookies, and the contact details you send with a support request.',
+  },
+  '/hwid-spoofer/': {
+    title: 'HWID Spoofer | ROB RUN Cheats',
+    description:
+      'HWID Spoofer changes disk serials, MAC addresses, GPU IDs, and more for a clean slate after a hardware ban. Works with EAC, BattlEye, Vanguard, and other major anti-cheats.',
+  },
+  '/cloud-dma/': {
+    title: 'Cloud DMA | ROB RUN Cheats',
+    description:
+      'Cloud DMA listing with cloud memory access, no local DMA hardware, no software on the host PC, and compatibility with the games in this catalog.',
   },
   '/about/': {
-    title: 'About AION 2 Cheats',
+    title: 'About ROB RUN Cheats | PC Listing',
     description:
-      'What AION 2 Cheats publishes: AION 2 features, plans, setup notes, and status information at aion2cheats.org.',
+      'What this site publishes about ROB RUN on Windows PC: feature notes, software pricing, setup, and compatibility status.',
   },
 };
 

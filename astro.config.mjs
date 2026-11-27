@@ -4,10 +4,10 @@ import sitemap from '@astrojs/sitemap';
 import { sitemapSerialize } from './src/config/sitemap.ts';
 
 export default defineConfig({
-  site: 'https://aion2cheats.org',
+  site: 'https://cheatsforrobrun.net',
   trailingSlash: 'always',
   redirects: {
-    '/contact/': '/go/',
+    '/contact/': '/support/',
     '/products/dota-2-cheats/': '/store/',
     '/products/the-isle-hacks/': '/store/',
     '/products/aion-2/': '/store/',
@@ -42,7 +42,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname;
-        if (['/404/', '/go/', '/monthly/', '/lifetime/', '/search/', '/support/', '/contact/'].includes(path)) {
+        if (['/404/', '/go/', '/monthly/', '/lifetime/', '/search/', '/contact/'].includes(path)) {
           return false;
         }
         if (path.startsWith('/blog/') && path !== '/blog/') return false;
@@ -62,6 +62,6 @@ export default defineConfig({
     },
   },
   build: {
-    inlineStylesheets: 'always',
+    inlineStylesheets: 'auto',
   },
 });

@@ -43,16 +43,16 @@ const heroMarqueePills = [
           {h.subtitle}
         </p>
         <p class="max-w-xl text-sm leading-relaxed text-muted-foreground">
-          {t.ui.startWithThe} <a href={ROUTES.features} class="font-medium text-primary hover:underline">{t.ui.featuresList}</a>,
-          {t.ui.compareWord} <a href={ROUTES.store} class="font-medium text-primary hover:underline">{t.ui.monthlyLifetime}</a>,
-          {t.ui.thenCheck} <a href={ROUTES.status} class="font-medium text-primary hover:underline">{t.ui.currentStatus}</a>
-          {t.ui.andWord} <a href={ROUTES.setup} class="font-medium text-primary hover:underline">{t.ui.windowsSetup}</a> {t.ui.beforeCheckout}
+          If you are new to the city, start with the <a href="/guide/" class="font-medium text-primary hover:underline">gameplay notes</a>.
+          The <a href={ROUTES.features} class="font-medium text-primary hover:underline">feature page</a> is only the software this site actually lists,
+          the <a href={ROUTES.store} class="font-medium text-primary hover:underline">store</a> shows the two prices,
+          and <a href={ROUTES.status} class="font-medium text-primary hover:underline">status</a> is the page to reopen after a patch.
         </p>
 
         <div class="flex flex-wrap justify-start gap-3 sm:gap-4">
           <Button
             as="a"
-            href={ROUTES.store}
+            href={ROUTES.checkout}
             variant="primary"
             size="lg"
             class="rounded-xl"

@@ -58,29 +58,29 @@ export interface ProductPage {
 }
 
 export const productRelatedBlogSlugs: Record<string, string[]> = {
-  'aion-2': ['cheats', 'esp', 'aim', 'flight', 'radar', 'nodes', 'world', 'pc', 'compat', 'plans'],
+  'rob-run': ['cheats', 'esp', 'aim', 'flight', 'radar', 'nodes', 'world', 'pc', 'compat', 'plans'],
 };
 
 const defaultAcquisitionSteps: AcquisitionStep[] = [
   {
     num: '01',
     title: 'Review current status',
-    desc: 'Open the status page on aion2cheats.org before you buy—especially after an AION 2 client update.',
+    desc: 'Open the status page after a ROB RUN client update. Early Access patches are frequent enough that last week’s note is not today’s.',
   },
   {
     num: '02',
     title: 'Choose monthly or lifetime',
-    desc: 'Pick the $35 monthly plan or the $150 lifetime plan, then compare the listed modules before checkout.',
+    desc: 'Monthly is $35 for 30 days. Lifetime is $150 once. Both prices are USD and both use the same feature list.',
   },
   {
     num: '03',
     title: 'Complete checkout',
-    desc: 'Finish the checkout flow for access details. Keep the order email you used so support can find your purchase.',
+    desc: 'Access notes arrive through checkout. Keep the order email. This site does not publish a separate download.',
   },
   {
     num: '04',
-    title: 'Follow Windows PC setup',
-    desc: 'Use the vendor setup notes for Steam or PURPLE. Turn on a conservative ESP and radar profile before joining a live server.',
+    title: 'Set up on Windows',
+    desc: 'Follow the notes you were sent, on the Steam client. Start with player labels and radar. Soft aim is optional.',
   },
 ];
 
@@ -92,19 +92,19 @@ function acquisitionFor(productName: string): ProductAcquisition {
 }
 
 const sharedGoodToKnow =
-  'AION 2 global PC launches through Steam or NC’s PURPLE client. Confirm current compatibility on the status page before you purchase or launch. Overlay options can change after a game update.';
+  'ROB RUN on PC is Kefir’s Early Access build on Steam. Read the status page before you pay and again after a patch. What an overlay shows can change with the client.';
 
 const sharedLimitations =
-  'Third-party software in AION 2 can violate the game terms of use and may lead to account action. You use this software at your own risk. Compatibility and availability can change after game or Windows updates without notice.';
+  'ROB RUN uses Easy Anti-Cheat. Kefir’s help center says using cheats can result in a permanent ban. You use third-party software at your own risk. Nothing on this site promises detection avoidance or a refund for an account penalty.';
 
-const aionSystemRequirements: SystemRequirement[] = [
+const systemRequirements: SystemRequirement[] = [
   { icon: 'reqWindows', text: 'Windows 10 or Windows 11 (64-bit).' },
-  { icon: 'reqSteam', text: 'AION 2 global client via Steam or PURPLE with current patches applied.' },
-  { icon: 'reqSettings', text: 'Administrator access for loader installation and updates.' },
+  { icon: 'reqSteam', text: 'ROB RUN Steam Early Access client on Windows with current patches applied.' },
+  { icon: 'reqSettings', text: 'Follow the access notes sent after checkout. This website does not host those files.' },
   { icon: 'reqWifi', text: 'Stable internet connection for checkout access and updates.' },
   {
     icon: 'reqCpu',
-    text: 'A system that meets AION 2 published hardware requirements. The vendor lists Cloud DMA and an AWS option for isolated delivery.',
+    text: 'A PC that can already run ROB RUN. This listing does not add a separate hardware requirement beyond Windows 10 or 11 and Steam.',
   },
 ];
 
@@ -135,49 +135,30 @@ const productContent: Record<
   string,
   Pick<ProductPage, 'overview' | 'images' | 'fullFeatures' | 'goodToKnow' | 'limitations' | 'systemRequirements'>
 > = {
-  'aion-2': {
+  'rob-run': {
     images: rankedSlides,
     goodToKnow: sharedGoodToKnow,
     limitations: sharedLimitations,
-    systemRequirements: aionSystemRequirements,
+    systemRequirements,
     fullFeatures: [
-      'Soft aim assist',
-      'Aim key, FOV, and smoothness',
-      'Bone selection (head / chest / closest)',
-      'Visible check',
-      'Ignore friendly faction',
-      'Ignore same party / alliance',
       'Player ESP',
-      'Box styles (full / corner)',
-      'Skeleton and head circle',
-      'Health bar, nameplate, class, and level',
-      'Faction (Elyos / Asmodian / Balaur)',
-      'Distance and view direction',
-      'Flying / grounded state',
-      'Out of screen arrows',
-      'Aerial target ESP',
-      'Flight path markers and altitude readout',
-      'Glide / wing state',
-      'Sky contested zone highlights',
-      'NPC / mob ESP',
-      'Elite, world boss, and dungeon boss markers',
-      'Quest objective markers',
-      'Gathering node ESP',
-      'Ore / herb / material filters',
-      'Chest / loot object ESP',
-      'Portal / instance entrance markers',
-      '2D radar with faction color coding',
-      'Stream-proof overlay',
-      'Combat mode (hide world ESP)',
-      'Custom crosshair and ESP colors',
-      'Custom menu and panic keys',
+      'Side and distance labels',
+      'On foot or in a vehicle',
+      'Chase markers',
+      'Loot markers',
+      'Store, bank, and hideout markers',
+      'Police station markers',
+      '2D radar',
+      'Optional soft aim',
+      'Overlay colors',
+      'Menu and panic keys',
       'Saveable configs',
     ],
     overview: {
-      title: 'Built around AION 2 information workflow',
+      title: 'What you are comparing on this page',
       paragraphs: [
-        'AION 2 Cheats lists [AION 2 cheats](/store/) for Windows PC: [player ESP](/esp/), [flight markers](/flight/), [gathering nodes](/nodes/), [world and boss information](/world/), [radar](/radar/), and optional [soft aim](/aim/). Enable the overlays you can actually read, then save a config before joining a live server.',
-        'The current vendor listing is the global PC client on Steam or PURPLE. Treat compatibility as something to re-check on the [status page](/status/) after every game update rather than a permanent label. [Setup notes](/setup/) cover the Windows PC order.',
+        'ROB RUN is a shared city. Other players wear the masks, drive the getaways, and fill the police slots. The software on this page is a Windows listing for reading that city: [player ESP](/esp/), [chase markers](/flight/), [loot markers](/nodes/), [world markers](/world/), [radar](/radar/), and optional [soft aim](/aim/).',
+        'It is Early Access on Steam. Recheck the [status page](/status/) after a patch. [Setup](/setup/) is the Windows order of operations, and it is not a download link.',
       ],
     },
   },
@@ -185,7 +166,7 @@ const productContent: Record<
 
 function buildTierPages(): ProductPage[] {
   return t.cheats.items.map((cheat) => {
-    const slug = 'aion-2';
+    const slug = 'rob-run';
     const content = productContent[slug];
     return {
       slug,
@@ -210,24 +191,24 @@ function buildTierPages(): ProductPage[] {
       about: [
         {
           type: 'p',
-          text: 'AION 2 rewards awareness in three dimensions. Knowing which faction is nearby, whether a target is flying, and how far a world boss stands matters before you commit. AION 2 Cheats groups those information modules on one [store](/store/) page, with a longer breakdown on [features](/features/) and [preview](/preview/).',
+          text: 'Before a mask goes on, the useful questions in Looty Bay are simple. Who is police, who is already in a car, and where is the exit. The [store](/store/) groups those as player labels, chase markers, loot and world markers, and radar. The longer write-up is on [features](/features/).',
         },
         { type: 'h2', text: 'What is listed' },
         {
           type: 'p',
-          text: 'The current product listing includes [player ESP](/esp/), [flight and aerial markers](/flight/), [gathering node ESP](/nodes/), [world and boss information](/world/), [2D radar](/radar/), and [soft aim](/aim/). Full farming bots and quest automation are not listed, so this site does not claim them. See the [FAQ](/faq/) if you are unsure what is included.',
+          text: '[Player ESP](/esp/), [chase markers](/flight/), [loot markers](/nodes/), [world markers](/world/), [radar](/radar/), and optional [soft aim](/aim/). Farming bots are not on the list. If a clip online shows a module that is not named here, it is not part of this purchase. The [FAQ](/faq/) covers that split, including the ban risk.',
         },
       ],
       body: [
         { type: 'h2', text: 'Plans' },
         {
           type: 'p',
-          text: 'Monthly access is $35 for 30 days (P30D). Lifetime access is $150 (P99Y). Both plans are priced in USD and use the same listed feature set. Compare them here, then read [monthly vs lifetime](/plans/) if you still need a short trial vs long access.',
+          text: 'Monthly is $35 for 30 days. Lifetime is $150, paid once. Both are USD and both include the same feature list. [Monthly vs lifetime](/plans/) is the short version of that choice. Neither plan includes a guarantee about bans or future patches.',
         },
         { type: 'h2', text: 'Requirements' },
         {
           type: 'p',
-          text: 'Windows 10 or 11, the global Steam or PURPLE client, and a machine that can run AION 2. The vendor also lists Cloud DMA and an AWS option, plus HVCI, core isolation, TPM, and Secure Boot left on. Confirm those notes on the [setup](/setup/) and [status](/status/) pages before you pay.',
+          text: 'Windows 10 or 11 and the Steam Early Access client. The PC needs to run ROB RUN on its own. Read [setup](/setup/) and [status](/status/) before you pay, especially the day after a game update.',
         },
       ],
       relatedBlogSlugs: productRelatedBlogSlugs[slug] ?? [],
@@ -262,6 +243,6 @@ export const productHub = {
   title: t.products.title,
   subtitle: t.products.subtitle,
   description:
-    'AION 2 Cheats plans for AION 2 on Windows PC. Compare monthly and lifetime options, review available features, and visit checkout for current pricing.',
-  buyUrl: checkoutPath('aion'),
+    'Two USD plans for the ROB RUN listing on Windows. Monthly is $35. Lifetime is $150. Same features, and no public download on this site.',
+  buyUrl: checkoutPath('robrun'),
 };

@@ -11,18 +11,20 @@ export interface SearchEntry {
 }
 
 const pages: SearchEntry[] = [
-  { title: 'Home', desc: 'AION 2 cheats overview, ESP, flight markers, radar, and plans.', href: ROUTES.home, type: 'Page' },
-  { title: 'Features', desc: 'Player ESP, soft aim, flight markers, gathering nodes, radar, and world information.', href: ROUTES.features, type: 'Page' },
-  { title: 'Store', desc: 'Monthly $35 and lifetime $150 plans for AION 2 on Windows PC.', href: ROUTES.store, type: 'Page' },
-  { title: 'Status', desc: 'Compatibility notes after AION 2 patches.', href: ROUTES.status, type: 'Page' },
-  { title: 'Preview', desc: 'Overlay screenshots for ESP, radar, and flight information.', href: ROUTES.preview, type: 'Page' },
-  { title: 'Setup', desc: 'Windows PC setup order for AION 2 on Steam or PURPLE.', href: ROUTES.setup, type: 'Page' },
-  { title: 'Blog', desc: 'AION 2 guides: classes, release notes, ESP, and patch reminders.', href: ROUTES.blog, type: 'Page' },
-  { title: 'Forum', desc: 'AION 2 community forum: ESP, soft aim, setup, and plan Q&A.', href: ROUTES.forum, type: 'Page' },
+  { title: 'Home', desc: 'ROB RUN cheats overview, ESP, chase markers, radar, and plans.', href: ROUTES.home, type: 'Page' },
+  { title: 'Features', desc: 'Player ESP, soft aim, chase markers, loot markers, radar, and world information.', href: ROUTES.features, type: 'Page' },
+  { title: 'Store', desc: 'Monthly $35 and lifetime $150 plans for ROB RUN on Windows PC.', href: ROUTES.store, type: 'Page' },
+  { title: 'HWID Spoofer', desc: 'Hardware ID spoofing for a clean slate after a hardware ban. Works with EAC, BattlEye, Vanguard, and other major anti-cheats.', href: ROUTES.hwidSpoofer, type: 'Page' },
+  { title: 'Cloud DMA', desc: 'Cloud memory access with no local DMA hardware and no software on the host PC.', href: ROUTES.cloudDma, type: 'Page' },
+  { title: 'Status', desc: 'Compatibility notes after ROB RUN patches.', href: ROUTES.status, type: 'Page' },
+  { title: 'Preview', desc: 'Overlay screenshots for ESP, radar, and chase information.', href: ROUTES.preview, type: 'Page' },
+  { title: 'Setup', desc: 'Windows PC setup order for ROB RUN on Steam.', href: ROUTES.setup, type: 'Page' },
+  { title: 'Blog', desc: 'ROB RUN guides: roles, Early Access notes, ESP, and patch reminders.', href: ROUTES.blog, type: 'Page' },
+  { title: 'Forum', desc: 'ROB RUN community forum: ESP, soft aim, setup, and plan Q&A.', href: ROUTES.forum, type: 'Page' },
   { title: 'FAQ', desc: 'Answers about plans, ESP, compatibility, and checkout.', href: ROUTES.faq, type: 'Page' },
   { title: 'Reviews', desc: 'Evaluation checkpoints before choosing a plan.', href: ROUTES.reviews, type: 'Page' },
   { title: 'Support', desc: 'Purchase, setup, and compatibility help.', href: ROUTES.support, type: 'Page' },
-  { title: 'About', desc: 'What AION 2 Cheats publishes at aion2cheats.org.', href: ROUTES.about, type: 'Page' },
+  { title: 'About', desc: 'What ROB RUN Cheats publishes at cheatsforrobrun.net.', href: ROUTES.about, type: 'Page' },
 ];
 
 export function getSearchIndex(): SearchEntry[] {

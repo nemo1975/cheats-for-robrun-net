@@ -13,9 +13,10 @@ const { features, productName } = Astro.props;
 <section id="product-features" class="py-12 md:py-16" aria-labelledby="product-features-title">
   <div class="mx-auto max-w-6xl px-5">
     <SectionHeader
+      as="h2"
       eyebrow="Modules"
       title="What's included"
-      desc={`Every listed module for ${productName}—enable only the overlays you can actually read.`}
+      desc={`The groups included with ${productName}. If a module is not in this list, it is not part of the price.`}
       titleId="product-features-title"
     />
 

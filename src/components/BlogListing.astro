@@ -26,9 +26,16 @@ const path = activeTag === 'all' ? ROUTES.blog : blogTopicPath(activeTag);
 const seo = resolvePageSeo(path);
 const tags = getBlogTags();
 const { featured, grid } = getBlogListing(activeTag);
-const listingTitle = activeTag === 'all' ? t.blog.latestTitle : `${activeTag} articles`;
+const listingTitles: Record<string, string> = {
+  [ROUTES.blog]: t.blog.latestTitle,
+  '/intel/': 'ROB RUN Feature Guides',
+  '/guides/': 'ROB RUN Gameplay Guides',
+  '/howto/': 'ROB RUN Setup Guides',
+  '/updates/': 'ROB RUN Update Notes',
+};
+const listingTitle = listingTitles[path] ?? `${activeTag} articles`;
 const listingSubtitle =
-  activeTag === 'all' ? t.blog.latestSubtitle : `AION 2 Cheats articles tagged ${activeTag}.`;
+  activeTag === 'all' ? t.blog.latestSubtitle : `ROB RUN Cheats articles tagged ${activeTag}.`;
 
 const breadcrumbs = [
   { name: 'Home', path: '/' },
@@ -71,10 +78,10 @@ const filters = [{ label: t.blog.filterAll, value: 'all' as const }, ...tags.map
         <h1 id="blog-latest-title" class="section-header__title">{listingTitle}</h1>
         <p class="section-header__subtitle">{listingSubtitle}</p>
         <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Start with the <a href={ROUTES.store}>store</a> for plans, the <a href={ROUTES.features}>features</a> list for modules,
-          and the <a href={ROUTES.status}>status</a> page after an AION 2 patch. The
-          <a href="/esp/">player ESP guide</a> and
-          <a href="/cheats/">AION 2 cheats overview</a> are the usual first reads.
+          New to the game, start with the <a href="/guide/">gameplay guide</a> and the <a href="/classes/">roles note</a>.
+          The <a href="/cheats/">overview</a> is what to read before a purchase.
+          Prices sit on the <a href={ROUTES.store}>store</a>.
+          <a href={ROUTES.status}>Status</a> is the page that goes stale first.
         </p>
       </header>
 

@@ -14,13 +14,15 @@ import ProductFeaturesSection from './product/ProductFeaturesSection.astro';
 import ProductDescriptionSection from './product/ProductDescriptionSection.astro';
 import ProductExperienceSection from './product/ProductExperienceSection.astro';
 import ProductRelatedGuidesSection from './product/ProductRelatedGuidesSection.astro';
+import ExtraProducts from './ExtraProducts.astro';
 
 interface Props {
   product: ProductPage;
   breadcrumbs?: BreadcrumbItem[];
+  heading?: string;
 }
 
-const { product, breadcrumbs } = Astro.props;
+const { product, breadcrumbs, heading } = Astro.props;
 const productFaqs = getProductFaqs(product.slug, product.kind);
 const relatedPosts = getRelatedBlogPostsForProduct(product.relatedBlogSlugs, 8);
 
@@ -39,13 +41,15 @@ const showDescToggle = descriptionBlocks.length > 2;
     {breadcrumbs && <Breadcrumbs items={breadcrumbs} class="product-detail__breadcrumbs" />}
 
     <div class="mt-6">
-      <ProductDetailHeader product={product} />
+      <ProductDetailHeader product={product} heading={heading} />
     </div>
 
     <div class="product-detail-hero__grid mt-10 grid items-start gap-8">
       <ProductScreenshotGallery images={product.images} id={`gallery-${product.slug}`} />
       <ProductCheckoutPanel product={product} />
     </div>
+
+    <ExtraProducts embedded />
   </div>
 </section>
 

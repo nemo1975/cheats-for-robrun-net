@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import SectionHeader from './SectionHeader.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import Icon from './icons/Icon.astro';
+import { Button } from '@/components/starwind/button';
+import { extraProductPath, type ExtraProduct } from '../data/extraProducts';
+import { resolvePageSeo } from '../config/seo';
+import { breadcrumbSchema, webPageSchema } from '../utils/schema';
+import { ROUTES } from '../utils/path';
+import { HERO_IMAGE_SIZES, HERO_IMAGE_WIDTHS } from '../utils/responsiveImage';
+
+interface Props {
+  product: ExtraProduct;
+}
+
+const { product } = Astro.props;
+const path = extraProductPath(product.id);
+const seo = resolvePageSeo(path);
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Store', path: ROUTES.store },
+  { name: product.title, path },
+];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    webPageSchema({
+      name: seo.title,
+      description: seo.description,
+      url: path,
+    }),
+    breadcrumbSchema(breadcrumbs),
+  ]}
+>
+  <section class="py-8 md:py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="mt-8 grid items-start gap-8 lg:grid-cols-2">
+        {
+          product.image ? (
+            <ResponsiveImage
+              src={product.image}
+              alt={product.imageAlt}
+              width={1280}
+              height={720}
+              loading="eager"
+              fetchPriority="high"
+              sizes={HERO_IMAGE_SIZES}
+              widths={HERO_IMAGE_WIDTHS}
+              class="aspect-video w-full rounded-2xl border border-border object-cover"
+            />
+          ) : null
+        }
+        <div>
+          <SectionHeader
+            eyebrow="Separate listing"
+            title={product.title}
+            desc={product.summary}
+            titleId={`${product.id}-title`}
+          />
+          <div class="mt-6 space-y-3 text-sm leading-relaxed text-muted-foreground">
+            {product.details.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          <ul class="mt-6 space-y-2 text-sm text-muted-foreground">
+            {
+              product.notes.map((note) => (
+                <li class="flex items-start gap-2">
+                  <Icon name="check" size={14} class="mt-0.5 shrink-0 text-primary" />
+                  <span>{note}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <Button as="a" href={product.checkout} variant="primary" class="mt-8">
+            Buy now
+            <Icon name="arrowRight" size={17} />
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

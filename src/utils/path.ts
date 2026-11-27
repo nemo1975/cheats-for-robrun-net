@@ -1,3 +1,4 @@
+import { CHECKOUT } from '../config/checkout';
 import { PRODUCT_BASE } from '../config/site';
 
 /** Normalize internal paths to match trailingSlash: 'always' and canonical URLs. */
@@ -27,10 +28,8 @@ export const LEGACY_PATH_MAP: Record<string, string> = {
   '/cheats/elite/': PRODUCT_BASE,
   '/cheats/compare': '/features/',
   '/cheats/compare/': '/features/',
-  '/contact': '/go/',
-  '/contact/': '/go/',
-  '/support': '/go/',
-  '/support/': '/go/',
+  '/contact': '/support/',
+  '/contact/': '/support/',
   '/products/dota-2-cheats': PRODUCT_BASE,
   '/products/dota-2-cheats/': PRODUCT_BASE,
   '/products/the-isle-hacks': PRODUCT_BASE,
@@ -126,13 +125,15 @@ export const ROUTES = {
   faq: '/faq/',
   terms: '/terms/',
   about: '/about/',
-  support: '/go/',
+  support: '/support/',
   privacy: '/privacy/',
   intel: '/intel/',
   guides: '/guides/',
   howto: '/howto/',
   updates: '/updates/',
-  checkout: '/go/',
+  checkout: CHECKOUT.robrun,
+  hwidSpoofer: '/hwid-spoofer/',
+  cloudDma: '/cloud-dma/',
   search: '/search/',
 } as const;
 
@@ -203,9 +204,7 @@ export function activeNavHref(pathname: string): string {
     return ROUTES.forum;
   }
   if (path === '/faq') return ROUTES.faq;
-  if (path === '/go' || path.startsWith('/go/') || path === '/support' || path === '/contact') {
-    return ROUTES.support;
-  }
+  if (path === '/support' || path === '/contact') return ROUTES.support;
   if (BLOG_SECTION_PATHS.has(path) || path.startsWith('/blog/')) {
     return ROUTES.blog;
   }
